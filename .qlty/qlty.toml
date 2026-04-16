@@ -1,0 +1,49 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/tests/**",
+  "**/*.test.php",
+]
+
+[smells]
+mode = "comment"
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# PHP linters
+[[plugin]]
+name = "php-codesniffer"
+mode = "monitor"
+config_files = ["phpcs.xml.dist"]
+
+[[plugin]]
+name = "phpstan"
+mode = "comment"
+config_files = ["phpstan.neon.dist"]
+
+# Security scanners
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+# Cross-language tools
+[[plugin]]
+name = "markdownlint"
+mode = "comment"
+
+[[plugin]]
+name = "yamllint"
+mode = "comment"
+
+[[plugin]]
+name = "actionlint"
+mode = "comment"

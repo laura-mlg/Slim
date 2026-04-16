@@ -30,11 +30,6 @@ name = "phpstan"
 mode = "comment"
 config_files = ["phpstan.neon.dist"]
 
-[[plugin]]
-name = "psalm"
-mode = "comment"
-config_files = ["psalm.xml"]
-
 # Security scanners
 [[plugin]]
 name = "trufflehog"
